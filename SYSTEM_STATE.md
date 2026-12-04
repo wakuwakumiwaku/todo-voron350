@@ -87,7 +87,7 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
 
 ## 5. Current Project Status & Next Steps
 
-*Last updated: 2026-11-21*
+*Last updated: 2026-12-04*
 
 ### Immediate Task (In Progress on Snapmaker U1 / Desktop)
 * **Print `RSP-200-24` Terminal Cover + Compact 2× `WAGO 221-415` Mount:**
@@ -109,6 +109,11 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
   * **2026-11-20 live `v4l2-ctl --stream-mmap` & sustained stream test:**
     * `1920×1080 MJPG` (30 fps requested): **~19.8–25.8 fps**, **~141–145 KB/frame** (`~22.5 Mbit/s` / `~2.8 MB/s` at 19.86 fps), **0 dropped frames** (consecutive sequence numbers; `auto_exposure=3` Aperture Priority Mode lengthens exposure to ~50 ms in dim lighting). `640×480 YUYV` streamed cleanly at `~19.85–19.88 fps`.
     * Sustained **~5m46s `mpv` Wayland (`gpu-next`) `1920×1080` MJPG stream**: **0** kernel USB / `xhci_hcd` / `uvcvideo` errors, resets, or disconnects (`journalctl -k`).
+  * **2026-12-04 USB-A Extension Cable + Webcam Stress Test (on host PC, `uvcvideo`):**
+    * Negotiated **USB 2.0 High-Speed (`480M`)** cleanly through the new **USB-A extension cable** (`lsusb -t`).
+    * `1920×1080 MJPG` (`20.46 s`, 30 fps requested): `seq 1..299`, **0 dropped frames**, **14.61 fps** avg (`63.64 / 67.02 / 68.40 ms` delta), `118.0–119.8 KB/frame`, **14.25 Mbit/s** sustained (`36.44 MB` total).
+    * `640×480 YUYV` uncompressed signal stress test (`5.25 s`): `seq 1..102`, **0 dropped frames**, **19.44 fps**, exact `614400 B` per frame, **95.56 Mbit/s** sustained (~6.7× 1080p MJPG bandwidth).
+    * **0** kernel USB, `xhci_hcd`, or `uvcvideo` errors/resets (`journalctl -k`). Ready for Voron RPi 4 installation (final live EMI/Crowsnest check in Next Step 5).
   * **RPi 4 USB 3.0 & Multi-Device Budget Verified:**
     * **Blue USB-A (USB 3.0) port:** Backwards-compatible; `bcdUSB 2.00` camera negotiates **USB 2.0 High-Speed (480 Mbit/s)** on the blue port.
     * **Combined Bandwidth (Webcam + Octopus v1.1 + U2C v2.1):** `~35–40 Mbit/s` total (`~22–34 Mbit/s` 1080p MJPG webcam + `<1 Mbit/s` each for USB 2.0 Full-Speed Octopus & U2C) — well within RPi 4's `480 Mbit/s` USB 2.0 bus / `4 Gbit/s` PCIe xHCI link.
@@ -136,8 +141,8 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
     * **USB-C end:** Check whether the 90° exit needs to go **sideways (left/right parallel to PCB)** vs **up/down** (note: USB-C flips 180° for up/down, NOT for sideways-vs-up!). On RPi 4 power, watch clearance next to Micro-HDMI 0.
     * **USB-A end (RPi 4):** USB-A is **not reversible** and the two black USB 2.0 ports are stacked vertically right beside the blue USB 3.0 ports! Ensure two stacked 90° USB-A plugs exit in a non-blocking direction (e.g., both sideways away from the USB 3.0 ports, or straight USB-A at Pi + 90° USB-C at Octopus/U2C if Pi has clearance).
   * **USB Webcam Extension Cable (`icSpring` 1080p Camera $\rightarrow$ RPi 4 blue USB 3.0 port):**
-    * Order a **shielded USB 2.0 extension cable (`USB-A male to USB-A female`, `0.5–1.0 m`**, keep total length ≤ ~1.5 m).
-    * **Do NOT splice/solder** the tiny `28–30 AWG` twisted `D+`/`D-` pair or break the 5th shield wire (480 Mbit/s impedance & shielding are critical near stepper/230V wiring). Secure the USB-A coupling with heatshrink/electrical tape, mount the camera low/front (cooler during ABS prints), route via lower 2020 slot $\rightarrow$ rear Z-chain/deck cutout (avoid 230V duct), and route chamber LED wires (`HE2`/`PB10`) via rear `Z1`/`Z2` & `z_belt_cover` wire pass-through.
+    * **Acquired & stress-tested (2026-12-04):** Passes `480M` High-Speed MJPG (`14.25 Mbit/s`) and uncompressed YUYV (`95.56 Mbit/s`) with **0** dropped frames or kernel errors.
+    * **Do NOT splice/solder** the tiny `28–30 AWG` twisted `D+`/`D-` pair or break the 5th shield wire (480 Mbit/s impedance & shielding are critical near stepper/230V wiring). Secure the USB-A coupling with heatshrink/electrical tape, mount the camera low/front (cooler during ABS prints), route via lower 2020 slot $\rightarrow$ left data duct / rear deck cutout (avoid 230V duct), and route chamber LED wires (`HE2`/`PB10`) via rear `Z1`/`Z2` & `z_belt_cover` wire pass-through.
 
 ### CAN Umbilical Support & Shopping Notes (2026-11-16, Updated 2026-11-21)
 * **Measured CAN Cable Outer Diameter (2026-11-21):** **`5.65 mm`** *(fits comfortably inside the `3–6.5 mm` PG7 gland seal on its own with ~`0.85 mm` clearance remaining; an `0.8 mm` piano-wire spine sits right at ~`6.45 mm` combined if run through the gland, whereas `2.4–3.0 mm` trimmer line or an outer PET sleeve must terminate/heatshrink cleanly at the PG7 gland).*
