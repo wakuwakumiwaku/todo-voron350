@@ -131,8 +131,8 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
 
 ### USB Cable Measurements & Ordering Specs (2026-11-16)
 * **Measured Lengths (Net + Recommended Order Length incl. Slack):**
-  1. **RPi 4 (USB 2.0) $\leftrightarrow$ BTT U2C v2.1 (USB-C):** `30 cm` (duct) + `5 cm` (RPi) + `8 cm` (U2C) = **`43 cm` net $\rightarrow$ order `50 cm` (0.5 m)**
-  2. **RPi 4 (USB 2.0) $\leftrightarrow$ BTT Octopus v1.1 (USB-C):** `25–30 cm` (duct) + RPi/Octopus leads $\approx$ **`35–40 cm` net $\rightarrow$ order `50 cm` (0.5 m)**
+  1. **RPi 4 (USB 2.0) $\leftrightarrow$ BTT U2C v2.1 (USB-C):** `30 cm` (duct) + `5 cm` (RPi) + `8 cm` (U2C) = **`43 cm` net $\rightarrow$ order `50 cm` (0.5 m)** *(Cable 1 bench-verified 2026-12-04 via BTT U2C: `1d50:606f` `budgetcan gs_usb` @ `12M`, `can0` up, 0 disconnects/errors on wiggle test)*
+  2. **RPi 4 (USB 2.0) $\leftrightarrow$ BTT Octopus v1.1 (USB-C):** `25–30 cm` (duct) + RPi/Octopus leads $\approx$ **`35–40 cm` net $\rightarrow$ order `50 cm` (0.5 m)** *(Cable 2 bench-verified 2026-12-04 via BTT U2C: `1d50:606f` `budgetcan gs_usb` @ `12M`, `can0` up, 0 disconnects/errors; live Octopus serial enumeration pending 24V power-on with `USB-PWR` removed)*
   3. **5V PSU (RS-25-5) $\rightarrow$ RPi 4 (USB-C Power):** `5 + 7 + 14 + 14 + 2` = **`42 cm` net $\rightarrow$ order `50 cm` (0.5 m)** *(needs thick `18–20 AWG` power wires / 3A-rated USB-C cable or 2-wire 90° USB-C pigtail to prevent RPi undervoltage; strip/crimp PSU end with ferrules or fork lugs for RS-25-5 screw terminals)*
 * **Ordering Guidelines:**
   * **Jacket:** **NOT braided** (no nylon sleeve – too stiff, snags on duct teeth); use soft **silicone, TPE, smooth PVC, or FPC ribbon** USB cables.
