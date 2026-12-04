@@ -97,11 +97,14 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
 ### Completed & Verified
 * [x] **Motion System & Kinematics:** 100% printed and assembled (CNC A/B drives, CNC XY-joints, GE5C Z-joints, SBFI front idlers, BZI top idlers, CNC Tap V2).
 * [x] **Electronics & CAN Bench Test:** 100% verified (Pi 4, U2C v2.1, EBB SB2209 RP2040 flashed with Katapult + Klipper, UUID discovered, 60 $\Omega$ bus termination verified).
-* [x] **24V PSU (`RSP-200-24`) Mounted on DIN Rail (2026-11-19):**
-  * Printed and installed **DIN Rail End Stops** on the 35 mm DIN rail; **MeanWell RSP-200-24** is now secured on the rail.
-  * Finalized **central 24V WAGO 221-415 (`32 A` IEC, `0.14–4 mm²`) distribution architecture**:
-    * Short **`14 or 16 AWG`** main feeders (`~6–10 cm`, fork lugs at PSU `0.8–1.0 N·m`, bare `~11 mm` in WAGO) from **1× `+V`** and **1× `-V`** on `RSP-200-24` into **2× WAGO 221-415** (`+24V` bus and `GND` bus), positioned on the 24V side away from 230V AC terminals.
-    * **4× separate `18 AWG` silicone pairs** (lightly hand-twisted ~1 turn per 4–5 cm, untwisted last ~4–5 cm; ferrules on Octopus ends, bare `~11 mm` in WAGO without ferrules) to **`MOTOR POWER +/-`**, **`POWER +/-`**, **`BED POWER +/-`**, and **`CANBUS +24V/GND`**.
+* [x] **24V PSU (`RSP-200-24`), DIN Mounts & WAGO Power Bus (2026-11-19, Wired 2026-12-04):**
+  * Printed and installed **DIN Rail End Stops** on the 35 mm DIN rail; **MeanWell RSP-200-24**, **Raspberry Pi 4**, **BTT U2C v2.1**, and **Octopus** mounts/rails in place.
+  * Wired the **central 24V `WAGO 221-415` (`32 A` IEC, `0.14–4 mm²`) distribution bus (2026-12-04):**
+    * Main feeders from `RSP-200-24` `+V` / `-V` with Red fork lugs torqued to **`0.9 N·m`** (within `0.8–1.0 N·m` / `8–10 kgf·cm` spec), bare `~11 mm` in WAGO.
+    * Octopus `POWER +/-`, `MOTOR POWER +/-`, and `BED POWER +/-` branches fastened at **`0.4 N·m`** (within `0.4–0.5 N·m` M2.5 rising-cage spec); Port 5 reserved for `CANBUS +24V/GND`. Mains unplugged; `USB-PWR` on Octopus confirmed removed (`USB_5V` on EBB must stay removed).
+  * **Hardware & Lubricants Verified Ready (2026-12-04):**
+    * Full new set of LDO steppers on hand: `4× LDO-42STHZ48-2004AC` (`1.8°`, Z0–Z3), `2× LDO-42STH48-2004MAH(VRN)` (`0.9°`, A/B), `1× LDO-36STH20-1004AHG(9T)` (G2E).
+    * Linear rail grease selected: **Motorex Fett 190 EP** (lithium soap, NLGI 2 `KP2K-30`, `190 mm²/s` @ 40 °C, `−30` to `+120 °C`) — clean factory shipping oil off all 7 rails first and do not mix greases.
 * [x] **USB Webcam Bench Test (`icSpring`, 2026-11-19) & Sustained Datarate / RPi 4 Spec Verification (2026-11-20):**
   * Detected plug-and-play via Linux `uvcvideo` (`lsusb`: `32e6:9221 icSpring icspring camera`, serial `24091116320721`, `bcdUSB 2.00` High-Speed `480 Mbit/s`, isochronous video endpoint up to `3×1024 B`, `bMaxPower: 100mA` descriptor / ~0.5–1.3 W active).
   * `v4l2-ctl` capabilities: native **`MJPG`** at `1920×1080`, `1280×720`, and `640×480` (`15 / 30 fps`); `YUYV` at `640×480` (`30 fps`). Fixed focus (no autofocus hunting), `power_line_frequency=50Hz`, `white_balance_automatic=0` (`5600 K` default).
@@ -153,10 +156,11 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
      * **Option B (Safer/simpler): Nylon Trimmer Line (weed-whacker cord) `2.4–3.0 mm`** (safer around wires, easy to cut, though nylon can take a slight permanent bend in hot chambers over time).
   2. **Outer Sleeve:** **PET Expandable Braided Sleeve `8–10 mm`** (melt cut ends slightly with a lighter; route CAN cable + spine together inside the sleeve, and terminate/heatshrink the sleeve cleanly at the PG7 gland if all layers together are too tight inside the `3–6.5 mm` PG7 seal). *(Note: Do NOT use braided USB cables in the bottom bay ducts; braided PET sleeve is specifically for the upper moving CAN umbilical.)*
 
-### Electronics Bay Bottom Panel Notes (2026-11-21)
-* **Current Status:** Bottom panel (`469 × 469 × 3 mm`, underside cover closing the `470 × 470 mm` opening inside the 4 outer bottom perimeter 2020 extrusions) is **missing** from the kit. Non-structural—safe to leave off during open bench tests on a dry, non-conductive surface.
+### Electronics Bay Bottom Panel Notes (2026-11-21, Updated 2026-12-04)
+* **Current Status:** Multi-piece **`469 × 469 × 3 mm` bottom cover printed in ASA** (with overlapping lap edges and `X` alignment marks); pending assembly & 24 h flat curing.
+* **Assembly Plan:** Dry-fit `X` marks (`469 × 469 mm` square), brush **100% pure acetone** (or ultra-thin ASA slurry) evenly on lap faces—avoid thick slurry inside the lap so joints close flush—then add a thin ASA-slurry fillet on the inside step. Clamp flat for **24 h** using Bessey 360 (`110 mm` throat / `300 mm` span) clamps with flat bridging slats over `Backpapier`.
 * **Mounting & Weight:** Attaches only at the outer perimeter extrusions (no center cross-bars underneath) via `bottom_panel_hinge_x2` (rear) + `bottom_panel_clip_x4` (front/sides), or via VHB magnetic clips (`~780–850 g` for `3 mm` PMMA/ACM → use `6–8+` N52 `6×3 mm` or larger magnets + IPA-prepped VHB, optionally keeping rear printed hinges).
-* **Sourcing Options (CH):**
+* **Alternative Sourcing Options (CH, if ever replacing with single-sheet acrylic/ACM):**
   * **Preferred (non-conductive, zero-cutting):** `3 mm` **Plexiglas® / Acrylglas (PMMA)** cut to `469 × 469 × 3 mm` (e.g. `faserplast.ch` `330000.008` ~CHF 76.60/m² excl. VAT + CHF 15 `Kleinmengenzuschlag` under CHF 50, or BAUHAUS / HORNBACH `Acrylglas` / `Acrylcolor`).
   * **Alternative rigid option:** `3 mm` **Alu-Verbundplatte / Alu-Dibond** (ACM, ~840 g; note outer `0.3 mm` aluminum skins + raw edges are conductive—deburr edges, keep `RSP-200-24` 230V terminal cover installed, and ensure 2020 frame PE earth).
   * **Budget DIY fallback:** `500 × 500 mm` **Neogard `Kunstglas` (Polystyrol)** (`2.5–4 mm`, score-and-snap `31 mm` off two edges; max `+60 °C` so strictly bottom-only, never deck) or `3–4 mm` Coroplast (`Hohlkammerplatte`, sags slightly over time). Avoid `1 mm` picture-frame glazing and flammable wood/MDF.
@@ -164,26 +168,28 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
 ### Next Steps
 * [x] **Next Step 1 – Print & Install 35 mm DIN Rail End Stops:**
   * Completed 2026-11-19: **MeanWell RSP-200-24** secured on the 35 mm DIN rail.
+* [x] **Next Step 1b – 24V WAGO Bus & USB Data/Webcam Bench Verification:**
+  * Completed 2026-12-04: 24V `RSP-200-24` → `WAGO 221-415` → Octopus power wiring torqued (`0.9 N·m` PSU / `0.4 N·m` Octopus); webcam USB-A extension (`480M`, `95.56 Mbit/s` YUYV / `14.25 Mbit/s` MJPG) and both `50 cm` `USB-A → USB-C` cables verified (`1d50:606f` `gs_usb` / `can0`).
 * [ ] **Next Step 2 – Print `RSP-200-24` Terminal Cover & Compact 2× `WAGO 221-415` Mount:**
   * Print terminal cover for `RSP-200-24` and a compact 2× `WAGO 221-415` holder (single-rail `~1.5–2 cm`, 2020 extrusion M3 mount, or deck-plate mount).
-* [ ] **Next Step 3 – Splice & Test `XY STOP` (Eliminating LDO Breakout PCB):**
-  * Measure 4-pin `XY STOP` cable (`~0 Ω` untouched, `OL` when pressed) to identify common `GND`, `X-Signal`, `Y-Signal`, and unused `Vin` (insulate `Vin`).
-  * Splice `XY STOP` directly onto the Octopus-side 3-pin pigtails of `XES` (`DIAG3` / `PG11`) and `YES` (`DIAG0` / `PG6`): split `GND` to both middle pins, `X` / `Y` to the populated outer signal pins (`5V` pin stays empty).
-* [ ] **Next Step 4 – Reseat Bottom Boards & Open Pre-Duct Wiring:**
-  * Reseat **Octopus v1.1** (`M3` PCB / `M2x10` DIN clips), **Raspberry Pi 4** (`M2.5x6`/`M2.5x8` PCB — never force `M3` through Pi `M2.5` holes / `M2x10` DIN clips), and **BTT U2C v2.1** (`M3x6`/`M3x8` PCB / `M2x10` DIN clips) on DIN rails (keep cable ducts open during testing; use 90° USB cables/adapters or pre-plug USBs if clearance is tight).
-  * **Finalized 3-Duct Routing Plan (EMC separation):**
-    * **Left duct:** USB data cables (`RPi 4 ↔ U2C` and `RPi 4 ↔ Octopus`) + CAN data/umbilical (keep away from 230V AC / SSR).
-    * **Center duct:** Octopus motor/sensor/fan cables + RPi 4 5V USB-C power (routed from right $\rightarrow$ bottom $\rightarrow$ center up to RPi 4 using a thick, low-drop 5V cable).
-    * **Right duct (and area between right & center duct):** 230V AC mains/SSR wiring, `RSP-200-24`, and SSR.
-  * Reconnect Octopus per active `klipper_config/printer.cfg`: Bed SSR on `BED_OUT` (`PA1`), `Z`/`Z1`/`Z2` on `MOTOR2_1`/`MOTOR3`/`MOTOR4`, `Z3` on `MOTOR7`, `X` on `DIAG3` (`PG11`), `Y` on `DIAG0` (`PG6`), `12V` jumpers on `FAN4` and `FAN6`/`FAN7` where needed.
-  * Wire 24V power via **2× WAGO 221-415** (`14/16 AWG` short feeders from `RSP-200-24` `+V`/`-V` at `0.8–1.0 N·m`, then 4× lightly hand-twisted `18 AWG` silicone pairs to `MOTOR POWER`, `POWER`, `BED POWER`, and `CANBUS`).
-  * Connect U2C USB-C to RPi 4 black USB 2.0 port, verify U2C `120R` jumper (`MCU-CAN-12R`) is ON, connect CAN horizontally (`Green = CAN_L` left, `Yellow = CAN_H` right) with strain relief at the bay entry and loose service loop (keep excess coiled loosely / away from 230V until gantry is fitted).
-  * ⚠️ **Ensure `USB_5V` jumper on EBB SB2209 AND the `USB-PWR` (`VBUS`) 5V jumper next to the USB-C port on BTT Octopus v1.1 are REMOVED before applying 24V!**
+* [ ] **Next Step 3 – Tonight: 4× Z-Drives, 4× Z Linear Rails, ASA Bottom Panel & `XY STOP` / Open Bay Wiring:**
+  * **Z-Drives (`Z0–Z3`):** Assemble 2× A (`Z0`/`Z2`) and 2× B (`Z1`/`Z3`) Z-drives using **`1.8°` `LDO-42STHZ48-2004AC`** motors (NOT `0.9°` A/B motors!), `pulley_jig.stl`, `188-2GT` loop belts, M5 shims, and blue Loctite 243 on metal grub screws only (keep away from ABS/ASA).
+  * **Z Linear Rails (`4× MGN9H`):** Degrease shipping oil, pack with **Motorex Fett 190 EP**, center on corner 2020s with rail guides, and tape/stop rail ends until gantry is installed.
+  * **ASA Bottom Panel:** Acetone-weld overlapping lap joints (`X` marks, `469 × 469 mm`) and leave clamped flat for 24 h.
+  * **Splice `XY STOP` (if eliminating LDO breakout PCB):** Probe 4-pin `XY STOP` (`~0 Ω` untouched, `OL` when pressed) → splice onto 3-pin `XES` (`DIAG3` / `PG11`) and `YES` (`DIAG0` / `PG6`) pigtails (`GND` middle, `X`/`Y` outer signal, insulate `Vin`, `5V` empty).
+* [ ] **Next Step 4 – Open Pre-Duct Wiring (Updated 3-Duct EMC Plan, Leave Ducts Open Until Tested):**
+  * **Left duct:** Stepper motor wires only (`X, Y, Z0–Z3`) — isolates stepper PWM noise and keeps center duct uncluttered.
+  * **Center duct:** USB data (`RPi 4 ↔ U2C`, `RPi 4 ↔ Octopus`, webcam extension), RPi 4 5V USB-C power, 24V DC, CAN umbilical, thermistors/endstops/fans (cross motor exits at ~90°).
+  * **Right duct (and area between right & center duct):** 230V AC mains/SSR wiring, `RSP-200-24`, and SSR.
+  * Connect Octopus per [klipper_config/printer.cfg](klipper_config/printer.cfg): Bed SSR on `BED_OUT` (`PA1`), `Z`/`Z1`/`Z2` on `MOTOR2_1`/`MOTOR3`/`MOTOR4`, `Z3` on `MOTOR7` (`PE6`/`!PA14`/`!PE0`/`PD3`), `X` on `DIAG3` (`PG11`), `Y` on `DIAG0` (`PG6`), `TB` (`PF3`), `T3` (`PF7`), verify `12V`/`24V` fan jumpers before plugging fans.
+  * Connect U2C USB-C to RPi 4 black USB 2.0 port, verify `120R` jumper (`MCU-CAN-12R`) is ON, connect CAN horizontally (`Green = CAN_L` left, `Yellow = CAN_H` right) and `24V`/`GND` to WAGO Port 5.
+  * ⚠️ **Confirm `USB_5V` jumper on EBB SB2209 AND `USB-PWR` (`VBUS`) jumper on BTT Octopus v1.1 are REMOVED before applying 24V!**
 * [ ] **Next Step 5 – Open Bench Power-On & Klipper Verification (Before Closing Ducts):**
   * Multimeter short check across `24V+` / `24V-` before powering on.
-  * Verify Pi USB/CAN recognition (`ls /dev/serial/by-id/*`, `ip -s link show can0`).
+  * Verify Pi USB/CAN recognition (`ls /dev/serial/by-id/*`, `ip -s link show can0`, `vcgencmd get_throttled`).
   * With Toolhead (`EBBCan` + hotend thermistor), bed thermistor (`TB`/`PF3`), chamber thermistor (`T3`/`PF7`), Z motors, and provisionally A/B motors + `XY STOP` connected (never plug/unplug steppers or CAN while powered): verify Mainsail (`http://192.168.1.120`), temperatures, `QUERY_ENDSTOPS`, `QUERY_PROBE`, fans, and `STEPPER_BUZZ` (no homing).
-  * **Webcam (`klipper_config/crowsnest.conf`):** Plug `icSpring` camera into RPi 4 blue USB 3.0 port (plug-and-play `uvcvideo` on port `8080`); bump `resolution` from `640x480` to `1280x720` (or `1920x1080` @ `15–20 fps`), optionally switch `/dev/video0` to `/dev/v4l/by-id/...`, and tune `white_balance_automatic=1` via `v4l2ctl` / rotation in Mainsail once mounted.
-* [ ] **Next Step 6 – Gantry Assembly, Cable Ducts & Final Verification:**
-  * Assemble/install gantry and Z drives/belts, verify full travel before trimming CAN umbilical slack, route cables neatly into ducts only after open tests pass, and re-verify `QUERY_ENDSTOPS`, `QUERY_PROBE`, and thermistors once ducts are closed.
-* [ ] **Next Step 7:** Source/cut the missing `469 × 469 × 3 mm` electronics-bay bottom panel (Plexiglas/PMMA or Alu-Verbund) and print remaining electronics bay mounts, skirts, and panel hardware (`bottom_panel_hinge_x2`, `bottom_panel_clip_x4`, or mag clips) as needed.
+  * **Webcam (`klipper_config/crowsnest.conf`):** Plug `icSpring` camera + tested extension into RPi 4 blue USB 3.0 port (`uvcvideo`, port `8080`); bump `resolution` from `640x480` to `1280x720` (or `1920x1080` @ `15–20 fps`), optionally switch `/dev/video0` to `/dev/v4l/by-id/...`, and tune `white_balance_automatic=1` via `v4l2ctl` once mounted.
+* [ ] **Next Step 6 – Tomorrow Evening: Y/X Rails, XY Gantry & Belts, Stealthburner & Final Verification:**
+  * Degrease & pack **`2× Y (MGN9H)` + `1× X (MGN12H)`** rails with **Motorex Fett 190 EP**; assemble gantry with CNC XY-joints, CNC Tap V2, and **`0.9°` `LDO-42STH48-2004MAH(VRN)`** A/B motors (`full_steps_per_rotation: 400`); install Stealthburner heat-set inserts.
+  * Route `8 mm` CAN umbilical wrap from bay/DuPont end and terminate sleeve + spine cleanly at the PG7 gland (`5.65 mm` cable passes through PG7 alone); verify full travel before trimming CAN slack, close ducts after open tests pass, and re-verify `QUERY_ENDSTOPS`, `QUERY_PROBE`, and thermistors.
+* [ ] **Next Step 7:** Mount cured `469 × 469 × 3 mm` ASA bottom panel and print remaining electronics bay mounts (`rs25_psu_bracket.stl`, `bed_wago_mount.stl`, etc.), 350 mm skirts, and panel/door hardware (`bottom_panel_hinge_x2`, `bottom_panel_clip_x4`, etc.).
