@@ -87,7 +87,7 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
 
 ## 5. Current Project Status & Next Steps
 
-*Last updated: 2026-12-10*
+*Last updated: 2026-12-13*
 
 ### Immediate Task (In Progress on Snapmaker U1 / Desktop)
 * **Print `RSP-200-24` Terminal Cover + Compact 2× `WAGO 221-415` Mount:**
@@ -129,6 +129,14 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
     * **`24V` Chamber LED (`HE2`, Full `5 m` Reel Bench Test):** Connected full **`5 m` reel (`24V 6500K 5 W/m 4 mm IP20 Ra 90`, `25 W` / `~1.04 A`)** to Octopus **`HE2`** (`+` Left = Red `+24V`, `-` Right = Black `PB10`, `F3 15 A` rail) with temporary `[output_pin caselight]` (`pin: PB10`, `pwm: true`, `cycle_time: 0.01`); verified clean PWM dimming (`15% → 50% → 100% → 0%`) and measured **`24 V DC`** across `HE2 +` / `HE2 -` at `100 %` with `throttled: {'bits': 0, 'flags': []}`. *(Note: during bench current probing, `T58C` multimeter was briefly touched across `HE2` in `mA` mode causing a small spark — `HE2` MOSFET & `F3` verified 100% unharmed via `15% → 100% → 0%` + `24 V` check; re-check/replace `T58C` internal `mA` fuse before future `mA` measurements.)*
     * **`icSpring` Webcam & Crowsnest:** Re-verified live (`/webcam/?action=snapshot` `HTTP 200 OK`, `30780` bytes JPEG; currently on default `crowsnest.conf` `640×480 @ 15 fps`, `/dev/video0`). Safe to unplug at RPi 4 blue USB 3.0 port during remaining mechanical build/gantry work.
   * **Pi Config Restored:** Turned `caselight` off (`VALUE=0`), restored byte-identical repo `printer.cfg` and `ebb-sb2209.cfg` onto `192.168.1.120` (`diff = 0`), and restarted firmware (`shutdown` on `TH0` until Revo thermistor is wired and plugged in).
+* [x] **Revo 60W Thermistor (`TH0` / `EBBCan:gpio27`) Live Verification (`2026-12-13`):**
+  * **Spliced & Crimped:** Wired Revo 60W thermistor onto **`AWG 24` PTFE** cable and crimped **`PH2.0-2PIN`** using **Engineer PA-09** (`1.4 mm` conductor / `1.6 mm` insulation dies); connected cleanly to **`TH0`** on EBB SB2209 RP2040.
+  * **Live Klipper Check (`192.168.1.120`):** Booted straight into **`READY`** (`Printer is ready`) with unmodified repo config (`EBBCan` `bus_state=active`, `rx_error=0`, `tx_error=0`, `bytes_retransmit=0`, `throttled: {'bits': 0, 'flags': []}`).
+  * **Sensors & Reactivity:**
+    * Initial steady reading: `extruder` `26.00–26.08 °C` (`heater_bed` `23.23–23.26 °C`, `EBB_NTC` `27.43–27.69 °C`, `Octopus` `21.88 °C`, `Pi` `31.64 °C`).
+    * **Wiggle Test (6 s @ 1 Hz):** Rock-solid **`25.51–25.55 °C`** (`±0.02 °C`, zero dropouts/shutdowns).
+    * **Finger Warmth Test (6 s @ 1 Hz):** Smooth NTC rise **`26.84 → 27.03 → 27.17 → 27.32 → 27.45 → 27.61 °C`** while `heater_bed` held steady at `23.26–23.29 °C`.
+  * **Pause Note:** Paused build temporarily to order screws; `HE0` (`MX3.0-2PIN`), `ChaoticLab Tap V2`, `T3`, and `FAN4` remain pending.
 * [ ] **Toolhead & Chamber Prep Handoff Specs *(For Next Build Session / Next Agent)*:**
   * **1. Revo 60W HeaterCore Prep (`TH0` & `HE0` on EBB SB2209 RP2040 + G2E `12 mm` Standoff):**
     * **Current State:** Ceramic HeaterCore remains intact inside the white fiberglass sleeve and measures **`94 kΩ`** unplugged at `21 °C` ambient (`~26.3 °C` on `104NT` warm from handling — electrically intact), **but the two thin thermistor lead wires are bare directly outside the white fiberglass sleeve exit**.
@@ -236,7 +244,8 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
   * *(Moved below to pending hardware tasks: ASA bottom panel acetone weld, `XY STOP` splice if eliminating LDO PCB.)*
 * [ ] **Next Step 4 – Remaining Open Bay Wiring *(Ducts Still Open Until Tested)*:**
   * [x] Connected `Z0–Z3`, `BED_OUT` (`PA1`) → SSR, `TB` (`PF3`), `FAN2` (`PD12`, **`J60` currently @ `24V`** — verify physical fan sticker when upright before powering!), `U2C`/`Octopus`/`icSpring` USB, `RS-25-5` `5V` → RPi, and `EBBCan` (`XT30(2+2)` + `can0`).
-  * [ ] **Revo 60W Hotend Thermistor (`TH0` / `EBBCan:gpio27`) & Heater (`HE0` / `MX3.0-2PIN`):** Individually insulate bare thermistor leads near the white fiberglass sleeve with Kapton/PTFE, splice **`AWG 26` PTFE/FEP** (`≤ 1.5 mm` OD) if needed, crimp **`PH2.0-2PIN`** (`~135–150 mm` for G2E + `12 mm` standoff) for `TH0`, verify `~100–125 kΩ` wiggle-free on multimeter, and crimp **`MX3.0-2PIN`** (`~165–180 mm`) for `HE0` (plus stick blue TMC2209 heatsink on EBB back `1–2 mm` clear of `E0` pins if not yet attached).
+  * [x] **Revo 60W Hotend Thermistor (`TH0` / `EBBCan:gpio27`) (`2026-12-13`):** Crimped **`PH2.0-2PIN`** onto `AWG 24 PTFE` (`PA-09` `1.4 / 1.6 mm`), verified `READY`, wiggle test (`25.51–25.55 °C`), and finger warmth test (`26.84 → 27.61 °C`).
+  * [ ] **Revo 60W Heater (`HE0` / `EBBCan:gpio7`, `MX3.0-2PIN`):** Crimp **`MX3.0-2PIN`** (`~165–180 mm` for G2E + `12 mm` standoff), verify mounting & hotend fan before heating (plus stick blue TMC2209 heatsink on EBB back `1–2 mm` clear of `E0` pins if not yet attached).
   * [ ] **Chamber Thermistor (`T3` / `PF7`):** Plug into `J49` (`T3`, rightmost 2-pin thermistor header) when routed/ready.
   * [ ] **Noctua Bay Fans (`FAN4` / `PD14`):** Check fan voltage sticker (`12V` → set `J62` to **Middle/Yellow `12V`**) before plugging in.
   * [ ] **`XY STOP` (`DIAG3`/`PG11` & `DIAG0`/`PG6`):** Connect/splice when assembling gantry (`~0 Ω` untouched, `OL` pressed; `GND` middle, signal outer, `5V` empty).
@@ -249,7 +258,8 @@ If the Raspberry Pi 4 SD card is lost or corrupted, full recovery takes under 10
   * [x] **Z-Drives `Z0–Z3` (`188-2GT` bench check, 2026-12-10):** Verified `DUMP_TMC` UART & `FORCE_MOVE` rotation directions (`Z0=CW`, `Z1=CCW`, `Z2=CW`, `Z3=CCW`) + `QUERY_PROBE` (`open` at rest).
   * [ ] Once printer is upright: remove under-bed fan cover to verify exact voltage rating (`24V` vs `12V`/`5V`) before powering **`FAN2` (`chamber_heater`)** with current `J60 = 24V` jumper (drop `J60` to `5V`/`12V` first if fans are lower voltage!).
   * [x] **`24V` Chamber LED (`HE2` / `PB10`) & `icSpring` Webcam Crowsnest check (`2026-12-10`):** Full `5 m` LED reel verified on `HE2` (`15%–100%` PWM); webcam verified on `640×480` (`HTTP 200`, safe to unplug for build).
-  * [ ] With Revo thermistor plugged into `TH0` (Klipper `READY`): verify Mainsail (`http://192.168.1.120`), all temperatures, `QUERY_ENDSTOPS`, physical `QUERY_PROBE` press test (`Tap V2` → `TRIGGERED`), and `STEPPER_BUZZ` on A/B once plugged.
+  * [x] **Klipper `READY` & Live Temps with `TH0` (`2026-12-13`):** Verified Mainsail/Moonraker `READY` on unmodified config with Revo thermistor on `TH0` (wiggle + finger test passed; `heater_bed: 23.3 °C`, `EBB_NTC: 27.7 °C`, `Octopus: 21.9 °C`, `Pi: 31.6 °C`).
+  * [ ] Verify **`QUERY_ENDSTOPS`**, physical **`QUERY_PROBE` press test (`Tap V2` → `TRIGGERED`)**, and **`STEPPER_BUZZ` on `A/B`** once plugged/mounted.
   * [ ] Set `txqueuelen 1024` in `/etc/network/interfaces.d/can0` on Pi (currently `128`) and update `klipper_config/crowsnest.conf` (`1280×720` or `1920×1080` @ `15–20 fps`, `/dev/v4l/by-id/...`, `white_balance_automatic=1` once mounted).
   * [ ] **ASA Bottom Panel:** Acetone-weld overlapping lap joints (`X` marks, `469 × 469 mm`) and leave clamped flat for 24 h.
 * [ ] **Next Step 6 – Y/X Rails, XY Gantry & Belts, Stealthburner & Final Verification:**
